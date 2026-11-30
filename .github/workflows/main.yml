@@ -1,0 +1,59 @@
+name: SonarPad
+options:
+  bundleIdPrefix: com.sonarpad
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "16.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    TARGETED_DEVICE_FAMILY: "2"
+    SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: "NO"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+
+targets:
+  SonarPad:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: SonarPad
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sonarpad.daw
+        INFOPLIST_FILE: SonarPad/Info.plist
+        GENERATE_INFOPLIST_FILE: "NO"
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: ""
+        CODE_SIGNING_REQUIRED: "NO"
+        CODE_SIGNING_ALLOWED: "NO"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+
+  SonarPadTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: SonarPadTests
+    dependencies:
+      - target: SonarPad
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sonarpad.daw.tests
+        GENERATE_INFOPLIST_FILE: "YES"
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: ""
+        CODE_SIGNING_REQUIRED: "NO"
+        CODE_SIGNING_ALLOWED: "NO"
+
+schemes:
+  SonarPad:
+    build:
+      targets:
+        SonarPad: all
+        SonarPadTests: [test]
+    test:
+      targets:
+        - SonarPadTests
